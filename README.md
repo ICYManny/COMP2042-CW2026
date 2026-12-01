@@ -14,23 +14,12 @@ The project uses Maven with the Maven Wrapper, so Maven does not need to be inst
 
 **Requirements:** JDK 21 or newer, with `JAVA_HOME` pointing at it.
 
-### From a terminal (project root)
-| Task | Windows | macOS / Linux |
-|---|---|---|
-| Run the game | `mvnw.cmd javafx:run` | `./mvnw javafx:run` |
-| Run the unit tests | `mvnw.cmd test` | `./mvnw test` |
-| Build a runnable jar | `mvnw.cmd clean package` | `./mvnw clean package` |
-| Run the jar | `java -jar target/snake-javafx.jar` | same |
-| Generate Javadoc | `mvnw.cmd javadoc:javadoc` (output in `target/reports/apidocs`) | `./mvnw javadoc:javadoc` |
-
 ### From IntelliJ IDEA
 1. **File → Open** and choose the folder that contains `pom.xml`. Trust the project and let Maven import it.
 2. **File → Project Structure → Project:** set the SDK to JDK 21 or newer.
 3. Open the **Maven** tool window → *Plugins* → *javafx* → double-click **javafx:run**.
    (Running `Main` directly also works if IntelliJ adds JavaFX to the module path. `javafx:run` always works.)
 4. To run the tests, right-click `src/test/java` → **Run 'All Tests'**.
-
-There are no hard-coded file paths. All images, sounds, the stylesheet, the FXML and the level files are loaded from the class path through `util/ResourceLoader`.
 
 ### Controls
 | Key | Action |
