@@ -65,7 +65,7 @@ See *Modified Java Classes* and *Bug fixes* below. The model is covered by **166
 None known at the time of submission.
 
 ## Features Not Implemented
-- **Remappable controls in the UI.** `KeyBindings.bind()` supports rebinding, but there is no settings screen for it.
+None known at the time of submission.
 
 ---
 
@@ -134,7 +134,7 @@ None known at the time of submission.
 | `BlueCoin` | `model.coin.GhostCoin` | Renamed. Now a timed Ghost effect (walls and obstacles) instead of "ignore borders until the next coin" |
 | `GameView` | `view.GameView` | Reads the model only. Rotated sprites are drawn with canvas transforms (no snapshot per segment per frame). Smooth interpolated snake, red solid walls, brown level walls, status bar, see-through Ghost |
 
-**Resources:** flattened `resources/resources/views` to `resources/views`. Deleted unused `SnakeLogo.png`, `green_button04.png` and `kenvector_future.ttf`, and the body/corner/tail sprites replaced by the smooth renderer. Resized the coins and the icon (assets went from 5.0 MB to about 0.3 MB). New sprites for the Slow, Shrink and x2 coins (recoloured from the original red coin). New `levels/level1-5.txt`. Redesigned `MainMenu.fxml` and updated `styling.css`.
+**Resources:** flattened `resources/resources/views` to `resources/views`. Deleted unused `SnakeLogo.png`, `green_button04.png` and `kenvector_future.ttf`, and the body/corner/tail sprites replaced by the smooth renderer. Resized the coins and the icon. New sprites for the Slow, Shrink and x2 coins. New `levels/level1-5.txt`. Redesigned `MainMenu.fxml` and updated `styling.css`.
 
 ### Design principles and patterns
 - **MVC:** the model has no JavaFX dependency, the view only reads it, and the controller only translates input and time.
@@ -151,7 +151,7 @@ None known at the time of submission.
 ## Unexpected Problems
 - **Broken Maven wrapper:** the provided `distributionUrl` did not exist, so `mvnw` could only work where Maven was already installed. I found this while checking that the project builds on another machine.
 - **Infinite loop when the board fills up:** coin placement used "pick random cells until one is free". I found it while writing a test for winning on a full board, and replaced it with `FreeCellFinder`.
-- **Speed and smoothness are linked:** raising the frame rate in the original design would have made the snake faster, because it moved once per frame. I had to separate the game step from drawing (fixed time step plus interpolation) and handle interpolation across wrapped borders (the stroke is broken where the snake wraps).
+- **Speed and smoothness are linked:** raising the frame rate in the original design would have made the snake faster, because it moved once per frame. I had to separate the game step from drawing and handle interpolation across wrapped borders.
 - **Buttons swallowing keys:** after adding buttons to the game screen, JavaFX focus navigation would consume Tab, Space and Enter. I made the buttons non-focusable, moved key handling to a scene event filter, and moved Restart from Tab to R.
 - **Labels covering the board:** the original labels were stacked on the canvas and hid the top and bottom rows, so I moved them into a status bar under the board.
 - **Making the model testable:** the model classes created JavaFX `Image`s, which cannot be created in plain unit tests. Moving images into `SpriteManager` was needed before writing tests.
